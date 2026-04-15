@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morseth"
+version = "0.1.0"
+description = "Topological Invariants of Code Structure — Persistent Homology for Software Architecture"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["topological-data-analysis", "persistent-homology", "code-analysis", "betti-numbers"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+morseth = "morseth.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["morseth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["morseth/tests"]
